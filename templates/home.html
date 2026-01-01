@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+<a href="/profile">Profile</a>
+<a href="/logout">Logout</a>
+</nav>
+
+
+<h3>Welcome {{ user }}</h3>
+
+
+<form method="POST">
+<input name="post" placeholder="What's on your mind?" required>
+<button>Post</button>
+</form>
+
+
+{% for p in posts %}
+<div class="post"><b>{{ p.user }}</b>: {{ p.text }}</div>
+{% endfor %}
+</body>
+</html>
